@@ -48,7 +48,7 @@ const netMsg = 'צריך אינטרנט בפעם הראשונה. התחברו ו
 $('f').onsubmit = async e => {
   e.preventDefault(); $('b').disabled = true; msg('פותח את המשחק...');
   try { await load(); } catch { msg(netMsg); $('b').disabled = false; return; }
-  try { await start(await derive($('c').value)); } catch { msg('הקוד לא נכון. נסו שוב.'); $('b').disabled = false; $('c').select(); }
+  try { await start(await derive($('c').value)); } catch (x) { msg(x?.name === 'OperationError' ? 'הקוד לא נכון. נסו שוב.' : 'המשחק לא נפתח במכשיר הזה. עדכנו את Chrome ונסו שוב.'); $('b').disabled = false; $('c').select(); }
 };
 (async () => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
